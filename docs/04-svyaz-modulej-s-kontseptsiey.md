@@ -30,7 +30,7 @@ NOVAHUB — единая международная цифровая экоси�
 
 | Концептуальный модуль | Единицы архитектуры | Примечание |
 |---|---|---|
-| CORE | `identity`, `files`, `notifications`; платформенные пакеты (поиск, i18n, флаги, kernel, db, authz, http, queue, observability); `messaging` (предложено, ADR-0025) | «CORE v1» — название документа об этом ядре |
+| CORE | `identity`, `files`, `notifications`; общая платформа (поиск, i18n, kernel, db, authz, http, интерфейс фоновых задач, observability; флаги и справочники — по мере необходимости, ADR-0041); `messaging` (предложено, ADR-0025) | CORE в концепции = эти три модуля и общий фундамент. «CORE v1» — название документа об этом ядре |
 | PROJECTS | `projects` | Центр |
 | MARKET | `market` | — |
 | BILLING | `billing` | Единый денежный контур |
@@ -39,7 +39,7 @@ NOVAHUB — единая международная цифровая экоси�
 | PLAY | `play`, `apps/play-sandbox` | Позже, но зарегистрирован с P0 |
 | AI TEAM | `ai` | Действует через фасады других модулей |
 | TRUST & SAFETY | `trust`; процессы модерации и споров в `apps/admin` | — |
-| ADMIN | `apps/admin`, `authz`, `audit`, `admin_read`, `admin_gate` | Приложение, не модуль |
+| ADMIN | Сочетание: приложение `apps/admin`, отдельный домен (имя не выбрано), платформенные схемы `authz` и `audit`, SQL-шлюзы `admin_read` и `admin_gate`, админ-фасады в модулях | Не модуль в графе зависимостей; подробно — план 5.1 |
 | GROWTH | `growth` | Новый модуль (ADR-0021) |
 
 ## 3.1 Состояние модулей (по ADR-0041)
